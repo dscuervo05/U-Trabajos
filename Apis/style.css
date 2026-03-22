@@ -1,0 +1,14 @@
+.header-content{
+        color: black;
+        padding: 20px;
+        text-align: center;
+    }
+h1{
+    font-family: 'Courier New', Courier, monospace;
+    color: #000;
+}
+nav {
+      background-color:maroon;
+      padding: 20px;
+      text-align: center;
+    }

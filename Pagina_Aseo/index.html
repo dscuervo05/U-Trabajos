@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Aseo en tu hogar</title>
+        <style>
+    nav {
+      background-color:black;
+      padding: 10px;
+      text-align: center;
+    }
+    header{
+        color: black;
+        padding: 20px;
+        text-align: center;
+    }
+    nav a{
+        color: white;
+        margin:0 10px;
+        text-decoration: none;
+    }
+    .contenedor {
+      display: flex;
+      justify-content: center; 
+      gap: 50px;               
+      text-align: left;        
+    }
+    .columna {
+      display: flex;
+      flex-direction: column;  
+      gap: 10px;               
+    }
+    article{
+        color: black;
+        justify-content: left;
+    }
+
+        </style>
+    </head>
+<body> 
+    <header>   
+    <h1>Desinfección en tu lugar</h1>
+    <p>Descubre como una buena limpieza y desinfección despeja tu lugar</p>
+    </header>    
+</body>
+<nav>
+
+    <a href="Beneficios" target="_blank">Beneficios</a>
+    <a href="">Tipo de aseo</a>
+    <a href="">Contactanos</a>
+
+</nav>
+
+<div class="video" style="text-align: center;">
+    <h2>Habitos de Aseo</h2>
+    <iframe width="560" height="315"
+    src="7 Hábitos para una CASA LIMPIA todo el tiempo ✨ - Aprendiz Financiero (360p, h264).mp4"
+    title="youtube video"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen>
+    </iframe>
+</div>
+
+  <div class="contenedor">
+    <div class="columna">
+      <li>Desinfección</li>
+      <li>Organización</li>
+      <li>Limpieza</li>
+    </div>
+
+    <div class="columna">
+      <li>Ambiente amigable</li>
+      <li>Zona segura</li>
+      <li>Salud del personal</li>
+    </div>
+  </div>
+  <br>
+
+  <p style="text-align: center;text-align: justify; margin: 0 100px;">Los beneficios de la limpieza incluyen la prevención de enfermedades al eliminar gérmenes y alérgenos, la mejora de la salud mental gracias a la reducción del estrés y la mejora del humor, y la creación de un ambiente más seguro y organizado que fomenta hábitos saludables y una buena imagen. La limpieza regular también puede mejorar la apariencia de la piel y reducir la posibilidad de plagas, promoviendo un bienestar integral. 
+  </p>
+
+  <br><br>
+
+  <nav>
+    <a>Los tipos de limpieza que ofrecemos</a>
+  </nav><br><br>
+
+<div style="border: 2px; width: 600px; margin: 20px auto; padding: 20px; display: flex; gap: 20px; align-items: flex-start;">
+    <div>
+        <img class="Limpieza hogar" src="Limpieza hogar.png" 
+        width="200" height="150"
+        style="margin:0 50px;">
+        <h4 style="margin: 0 50px;">Limpieza hogar</h4>
+        <p style="margin: 0 50px;">Valor</p>
+        <p style="margin: 0 50px;">$80.000</p>
+    </div>
+    <div style="flex: 1;">
+        <p>proceso de eliminar la suciedad, el polvo y los gérmenes de las superficies, objetos y áreas de una casa para crear un ambiente saludable, higiénico y agradable. Incluye tareas como el orden, el barrido, la desinfección y el mantenimiento general para prevenir la propagación de enfermedades, reducir alérgenos y mejorar el bienestar de los habitantes del hogar. </p>
+    </div>
+</div>
+
+<div style="border: 2px; width: 600px; margin: 20px auto; padding: 20px; display: flex; gap: 20px; align-items: flex-start;">
+    <div>
+        <img class="Limpieza oficina" src="limpieza-de-oficinas.jpg"
+        width="200" height="150"
+        style="margin: 0 50px;">
+        <h4 style="margin: 0 50px;">Limpieza Oficinas</h4>
+        <p style="margin: 0 50px;">Valor</p>
+        <p style="margin: 0 50px;"> de $150.000 hasta $300.000</p>
+    </div>
+    <div style="flex:1;">
+        <p>proceso sistemático y constante de mantener un espacio de trabajo, incluyendo mobiliario, pisos, superficies y áreas comunes (como baños y cocinas), limpio, ordenado e higiénico mediante tareas de barrido, aspirado, desinfección, remoción de polvo y gestión de residuos, para crear un ambiente laboral productivo, saludable y agradable. </p>
+    </div>
+</div>
+
+<div style="border: 2px; width: 600px; margin: 20px auto; padding: 20px; display: flex; gap: 20px; align-items: flex-start;">
+    <div>
+        <img class="limpieza Industrial" src="Limpieza industrial.jpeg"
+        width="200" height="150"
+        style="margin: 0 50px;">
+        <h4 style="margin: 0 50px;">Limpieza Industrial</h4>
+        <p style="margin: 0 50px;">Valor</p>
+        <p style="margin: 0 50px;"> de $250.000 hasta $800.000</p>
+    </div>
+    <div style="flex:1;">
+        <p>aseo y desinfección de áreas de producción, bodegas y oficinas asociadas en entornos industriales, que requiere equipos especializados, productos químicos adecuados y equipo de protección personal (EPP) para eliminar polvo, grasa y microorganismos, creando un ambiente de trabajo seguro y eficiente. </p>
+    </div>
+</div>
+
+<nav></nav>
+
+<article id="formulario">
+  <h2>Formurario de informacion</h2>
+  <form action="/procesador.php" method="post"></form>
+  <label for="nombre">Nombre:</label><br>
+  <input type="text" id="nombre" name="nombre" required><br>
+  <label for="email">Correo electronico:</label><br>
+  <input type="email" id="email" name="email" required><br>
+  <p>Envianos un correo para obtener mas informacion y podernos comunicar contigo</p>
+  <label for="comentarios">Comentarios:</label><br>
+  <textarea id="comentarios" name="comentarios" rows="5" cols="50"></textarea>
+  <input type="submit" value="Enviar">
+  <input type="reset" value="Limpiar">
+</article>
+
+<section id="Beneficios">
+  <h1>Hola esta es otra seccion</h1>
+</section>
+
+
+  <footer>
+    <p>&copy; 2025 Limpieza y desinfección - Todos los derechos reservados.</p>
+  </footer>
+
+
+
+</html>

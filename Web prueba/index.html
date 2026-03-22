@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>MMORPG Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: #f2f2f2;
+      padding: 20px;
+    }
+    h1, h2 {
+      color: #ffd700;
+      text-align: center;
+    }
+    .flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .card {
+      background: #1f1f1f;
+      padding: 15px;
+      border-radius: 12px;
+      width: 260px;
+      box-shadow: 0 0 10px rgba(255,255,255,0.15);
+      transition: transform 0.2s;
+      text-align: center;
+    }
+    .card:hover {
+      transform: scale(1.03);
+    }
+    .card h3 {
+      color: #ffbf00;
+      margin-bottom: 8px;
+    }
+    button {
+      background: #ffd700;
+      border: none;
+      padding: 7px 10px;
+      cursor: pointer;
+      border-radius: 6px;
+      font-weight: bold;
+      margin: 3px 0;
+      width: 100%;
+    }
+    button:hover {
+      background: #ffbf00;
+    }
+    input, select {
+      padding: 6px;
+      border-radius: 6px;
+      border: none;
+      margin: 5px 0;
+      width: 100%;
+    }
+    .formulario {
+      background: #222;
+      padding: 15px;
+      border-radius: 12px;
+      max-width: 350px;
+      margin: auto;
+      margin-bottom: 25px;
+    }
+    .avatar {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>MMORPG Mundo Abierto</h1>
+
+  <!-- Formulario para crear personajes -->
+  <div class="formulario">
+    <h2>Crear Personaje</h2>
+    <input type="text" id="nombre" placeholder="Nombre del personaje">
+    <input type="text" id="id" placeholder="ID del personaje">
+    <select id="rol">
+      <option value="Guerrero">Guerrero</option>
+      <option value="Mago">Mago</option>
+      <option value="Arquero">Arquero</option>
+    </select>
+    <button onclick="crearPersonaje()">Añadir Personaje</button>
+  </div>
+
+  <!-- Área de juego -->
+  <h2>Personajes</h2>
+  <div class="flex" id="personajesArea"></div>
+
+  <h2>Enemigos</h2>
+  <div class="flex" id="enemigosArea"></div>
+
+  <script>
+    // ============================
+    // CLASES
+    // ============================
+    class Personaje {
+      static fuerzaBase = 10;
+      static agilidadBase = 10;
+      static defensaBase = 10;
+
+      constructor(nombre, id, nivel, rol) {
+        this.nombre = nombre;
+        this.id = id;
+        this.nivel = nivel;
+        this.rol = rol;
+        this.stats = this.asignarStatsPorRol(rol);
+        this.ataques = this.asignarAtaquesPorRol(rol);
+        this.avatar = this.asignarAvatar(rol);
+      }
+
+      asignarStatsPorRol(rol) {
+        switch (rol) {
+          case "Guerrero":
+            return { fuerza: Personaje.fuerzaBase + 10, agilidad: Personaje.agilidadBase, defensa: Personaje.defensaBase + 5 };
+          case "Mago":
+            return { fuerza: Personaje.fuerzaBase, agilidad: Personaje.agilidadBase + 5, defensa: Personaje.defensaBase, mana: 50 };
+          case "Arquero":
+            return { fuerza: Personaje.fuerzaBase + 3, agilidad: Personaje.agilidadBase + 10, defensa: Personaje.defensaBase };
+          default:
+            return { fuerza: 10, agilidad: 10, defensa: 10 };
+        }
+      }
+
+      asignarAtaquesPorRol(rol) {
+        switch (rol) {
+          case "Guerrero": return ["Espadazo", "Golpe fuerte"];
+          case "Mago": return ["Bola de fuego", "Rayo arcano"];
+          case "Arquero": return ["Flecha rápida", "Disparo crítico"];
+          default: return ["Golpe básico"];
+        }
+      }
+
+      asignarAvatar(rol) {
+        switch (rol) {
+          case "Guerrero": return "https://i.ibb.co/QN4cYcV/guerrero.png";
+          case "Mago": return "https://i.ibb.co/XDFWnn8/mago.png";
+          case "Arquero": return "https://i.ibb.co/0yJhykK/arquero.png";
+          default: return "https://i.ibb.co/Zx9KjXM/personaje.png";
+        }
+      }
+    }
+
+    class Enemigo {
+      constructor(nombre, rol, nivelMundo) {
+        this.nombre = nombre;
+        this.rol = rol;
+        this.nivelMundo = nivelMundo;
+      }
+    }
+
+    class Item {
+      constructor(nombre, efecto, accion) {
+        this.nombre = nombre;
+        this.efecto = efecto;
+        this.accion = accion;
+      }
+      usar(personaje) {
+        for (let stat in this.efecto) {
+          personaje.stats[stat] = (personaje.stats[stat] || 0) + this.efecto[stat];
+        }
+        alert(`${personaje.nombre} ha equipado ${this.nombre}. Acción: ${this.accion}`);
+      }
+    }
+
+    // ============================
+    // DATA
+    // ============================
+    let personajes = [];
+    let enemigos = [
+      new Enemigo("Orco Salvaje", "Guerrero", 2),
+      new Enemigo("Hechicero Oscuro", "Mago", 3)
+    ];
+    let items = [
+      new Item("Espada legendaria", { fuerza: 5 }, "Aumenta daño físico"),
+      new Item("Túnica mágica", { defensa: 3, mana: 20 }, "Aumenta defensa y maná"),
+      new Item("Botas ligeras", { agilidad: 7 }, "Mayor velocidad"),
+      new Item("Poción de curación", {}, "Restaura vida")
+    ];
+
+    // ============================
+    // FUNCIONES
+    // ============================
+    function crearPersonaje() {
+      let nombre = document.getElementById("nombre").value;
+      let id = document.getElementById("id").value;
+      let rol = document.getElementById("rol").value;
+
+      if (!nombre || !id) {
+        alert("Debes ingresar un nombre e ID");
+        return;
+      }
+
+      let nuevo = new Personaje(nombre, id, 1, rol);
+      personajes.push(nuevo);
+
+      document.getElementById("nombre").value = "";
+      document.getElementById("id").value = "";
+      render();
+    }
+
+    function render() {
+      let personajesArea = document.getElementById("personajesArea");
+      personajesArea.innerHTML = "";
+
+      personajes.forEach((p, i) => {
+        let card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <img class="avatar" src="${p.avatar}" alt="${p.rol}">
+          <h3>${p.nombre} (Lv.${p.nivel})</h3>
+          <p><b>ID:</b> ${p.id}</p>
+          <p><b>Rol:</b> ${p.rol}</p>
+          <p><b>Stats:</b> ${JSON.stringify(p.stats)}</p>
+          <p><b>Ataques:</b> ${p.ataques.join(", ")}</p>
+        `;
+        items.forEach(item => {
+          let btn = document.createElement("button");
+          btn.textContent = `Equipar ${item.nombre}`;
+          btn.onclick = () => { item.usar(p); render(); };
+          card.appendChild(btn);
+        });
+        personajesArea.appendChild(card);
+      });
+
+      let enemigosArea = document.getElementById("enemigosArea");
+      enemigosArea.innerHTML = "";
+      enemigos.forEach(e => {
+        let card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <h3>${e.nombre}</h3>
+          <p><b>Rol:</b> ${e.rol}</p>
+          <p><b>Nivel Mundo:</b> ${e.nivelMundo}</p>
+        `;
+        enemigosArea.appendChild(card);
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
+

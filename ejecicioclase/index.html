@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Logo Giratorio CSS</title>
+    <style>
+        /* ---------------------- */
+        /* Contenedor y Perspectiva */
+        /* ---------------------- */
+        .logo-contenedor {
+            /* Necesario para ver la rotación en 3D (cuanto mayor el valor, más "lejos") */
+            perspective: 1000pt; 
+            margin: 50pt;
+            width: 50px;
+            height: 50px;
+        }
+
+        /* ---------------------- */
+        /* Estilo y Animación del Logo */
+        /* ---------------------- */
+        .logo-forma {
+            width: 50%;
+            height: 50%;
+            background-color: #3e7bba;
+            border-radius: 50%; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font: size 3px;;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+
+            /* Configuración 3D esencial */
+            transform-style: preserve-3d;
+
+            /* Aplicar animación: 4s de duración, infinita, velocidad constante */
+            animation: girar 4s infinite linear;
+        }
+
+        /* ---------------------- */
+        /* Definición de la Animación */
+        /* ---------------------- */
+        @keyframes girar {
+            from {
+                /* Inicio de la rotación en el eje Y (vertical) */
+                transform: rotateY(0deg); 
+            }
+            to {
+                /* Fin de la rotación (una vuelta completa) */
+                transform: rotateY(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="logo-contenedor">
+        <div class="logo-forma">
+            <img src="" alt="">
+        </div>
+    </div>
+</body>
+</html>
